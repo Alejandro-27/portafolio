@@ -25,7 +25,7 @@ v0-generated personal portfolio. Next.js 16 App Router + React 19, TypeScript, T
 - `components/ui/*` are shadcn-generated primitives; edit top-level `components/*` for site content. Root layout wraps the app in `components/theme-provider.tsx`; `cn()` is in `lib/utils.ts`.
 - Ignore the unused shadcn leftovers `components/ui/use-mobile.tsx`, `components/ui/use-toast.ts`, and `components/ui/toaster.tsx` — the live hooks are `hooks/use-mobile.ts` and `hooks/use-toast.ts`; `components/ui/sonner.tsx` is also not mounted.
 - Mobile nav is a native `<dialog>` drawer in `components/navbar.tsx`, styled via `.mobile-drawer` in `app/globals.css`. Escape, focus restore and the top layer come from the dialog; the body scroll lock is manual in `openMenu`/`handleClose`.
-- The hero background in `components/hero-section.tsx` is a hardcoded dark gradient, so its text uses fixed white tokens instead of theme variables. Using `text-foreground` there makes it unreadable in light mode.
+- The hero gradient in `components/hero-section.tsx` comes from `--hero-gradient` / `--hero-glow` in `app/globals.css`; both themes define them. Keep hero text on theme tokens (`text-foreground`, `text-muted-foreground`) so light mode applies to the whole page.
 - The CV button in `components/hero-section.tsx` links to `/Alejandro_Gomez_CV.pdf`, which is absent from `public/` (dead download until added).
 
 ## Style
