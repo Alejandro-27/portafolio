@@ -1,12 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useLanguage } from "@/components/language-provider"
+import type { Dictionary } from "@/lib/i18n"
 
+type CategoryId = keyof Dictionary["tech"]["categories"]
 
-const technologyCategories = [
+const technologyCategories: { id: CategoryId; items: { name: string; badge: string }[] }[] = [
   {
-    title: "Languages",
-    description: "Programming languages I use daily",
+    id: "languages",
     items: [
       { name: "JavaScript", badge: "https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=for-the-badge" },
       { name: "TypeScript", badge: "https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=for-the-badge" },
@@ -16,8 +18,7 @@ const technologyCategories = [
     ],
   },
   {
-    title: "Backend",
-    description: "Server-side frameworks and runtimes",
+    id: "backend",
     items: [
       { name: "Node.js", badge: "https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=fff&style=for-the-badge" },
       { name: "Express.js", badge: "https://img.shields.io/badge/Express-000000?logo=express&logoColor=fff&style=for-the-badge" },
@@ -26,8 +27,7 @@ const technologyCategories = [
     ],
   },
   {
-    title: "Frontend",
-    description: "Client-side technologies and frameworks",
+    id: "frontend",
     items: [
       { name: "React", badge: "https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB&style=for-the-badge" },
       { name: "Tailwind CSS", badge: "https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwind-css&logoColor=white&style=for-the-badge" },
@@ -37,8 +37,7 @@ const technologyCategories = [
     ],
   },
   {
-    title: "Databases",
-    description: "Database technologies I work with",
+    id: "databases",
     items: [
       { name: "MongoDB", badge: "https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=fff&style=for-the-badge" },
       { name: "PostgreSQL", badge: "https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=fff&style=for-the-badge" },
@@ -47,8 +46,7 @@ const technologyCategories = [
     ],
   },
   {
-    title: "DevOps & Infrastructure",
-    description: "Tools for deployment and operations",
+    id: "devops",
     items: [
       { name: "Docker", badge: "https://img.shields.io/badge/Docker-2499EF?logo=docker&logoColor=000&style=for-the-badge" },
       { name: "Docker Compose", badge: "https://img.shields.io/badge/Docker_Compose-2499EF?logo=docker&logoColor=000&style=for-the-badge" },
@@ -57,8 +55,7 @@ const technologyCategories = [
     ],
   },
   {
-    title: "Development Tools",
-    description: "Tools that boost my productivity",
+    id: "tools",
     items: [
       { name: "VS Code", badge: "https://img.shields.io/badge/VS_Code-0078D4?logo=visual-studio-code&logoColor=000&style=for-the-badge" },
       { name: "GitHub", badge: "https://img.shields.io/badge/GitHub-000000?logo=github&logoColor=fff&style=for-the-badge" },
@@ -68,6 +65,7 @@ const technologyCategories = [
 ]
 
 export function TechStack() {
+  const { t } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -95,20 +93,20 @@ export function TechStack() {
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1 rounded-full bg-teal-500/10 text-teal-500 text-sm font-medium mb-4 border border-teal-500/20">
-            Tecnologías
+            {t.tech.badge}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Stack Tecnológico
+            {t.tech.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Tecnologías y herramientas que utilizo para construir soluciones robustas y escalables
+            {t.tech.subtitle}
           </p>
         </div>
 
         <div className="space-y-12 max-w-4xl mx-auto">
           {technologyCategories.map((category, catIndex) => (
             <div
-              key={category.title}
+              key={category.id}
               className={
                 isVisible ? "animate-fade-in opacity-100" : "opacity-0"
               }
@@ -116,10 +114,10 @@ export function TechStack() {
             >
               <div className="mb-6 text-center">
                 <h3 className="text-xl font-semibold text-foreground">
-                  {category.title}
+                  {t.tech.categories[category.id].title}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {category.description}
+                  {t.tech.categories[category.id].description}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center items-center gap-3">

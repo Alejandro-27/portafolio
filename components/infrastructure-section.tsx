@@ -11,74 +11,63 @@ import {
   Shield,
   Monitor,
 } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
+import type { Dictionary } from "@/lib/i18n"
 
-const infraSkills = [
+type SkillId = keyof Dictionary["infra"]["skills"]
+
+const infraSkills: { icon: typeof Server; id: SkillId; tags: string[] }[] = [
   {
     icon: Server,
-    title: "Administración Linux",
-    description:
-      "Gestión avanzada de servidores Debian/Ubuntu con configuración de servicios, seguridad y monitoreo.",
+    id: "linuxAdmin",
     tags: ["Debian", "Ubuntu", "SSH", "systemd"],
   },
   {
     icon: Cpu,
-    title: "Optimización de Kernel",
-    description:
-      "Ajuste de parámetros del kernel para máximo rendimiento en cargas de trabajo específicas.",
+    id: "kernelTuning",
     tags: ["sysctl", "Performance", "Tuning"],
   },
   {
     icon: Cloud,
-    title: "Despliegue en Vercel",
-    description:
-      "CI/CD automatizado, preview deployments y optimización de Edge Functions para aplicaciones globales.",
+    id: "vercelDeploy",
     tags: ["Vercel", "CI/CD", "Edge", "Serverless"],
   },
   {
     icon: Container,
-    title: "Gestión de Contenedores",
-    description:
-      "Orquestación y administración de aplicaciones containerizadas con Docker y Docker Compose para entornos de desarrollo y producción.",
+    id: "containers",
     tags: ["Docker", "Compose", "Registry"],
   },
   {
     icon: GitBranch,
-    title: "Git & GitHub Workflows",
-    description:
-      "Trabajo con ramas, pull requests y pipelines de CI/CD para mantener flujos de trabajo colaborativos y automatizados.",
+    id: "gitWorkflows",
     tags: ["Git", "GitHub Actions", "Branches"],
   },
   {
     icon: Database,
-    title: "Diseño de Bases de Datos",
-    description:
-      "Diseño e implementación de esquemas de bases de datos relacionales y no relacionales, optimización de consultas.",
+    id: "databaseDesign",
     tags: ["MongoDB", "PostgreSQL", "MySQL", "SQL Server"],
   },
   {
     icon: Shield,
-    title: "Autenticación y Autorización",
-    description:
-      "Implementación de sistemas seguros de autenticación JWT y control de acceso basado en roles.",
+    id: "auth",
     tags: ["JWT", "OAuth", "Security"],
   },
   {
     icon: Monitor,
-    title: "Ambientes Linux",
-    description:
-      "Administración de entornos de servidor Linux, configuración de servicios, monitoreo y gestión de usuarios.",
+    id: "linuxEnvs",
     tags: ["Linux", "Bash", "systemd", "Firewall"],
   },
 ]
 
 // Datos del perfil de GitHub consultados el 2026-11-30.
-const stats = [
-  { value: "2022", label: "En GitHub desde" },
-  { value: "28", label: "Repositorios públicos" },
-  { value: "42", label: "Estrellas acumuladas" },
+const stats: { value: string; key: keyof Dictionary["infra"]["stats"] }[] = [
+  { value: "2022", key: "since" },
+  { value: "28", key: "repos" },
+  { value: "42", key: "stars" },
 ]
 
 export function InfrastructureSection() {
+  const { t } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -107,35 +96,22 @@ export function InfrastructureSection() {
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1 rounded-full bg-teal-500/10 text-teal-500 text-sm font-medium mb-4 border border-teal-500/20">
-            DevOps & Infraestructura
+            {t.infra.badge}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Habilidades de Infraestructura
+            {t.infra.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Experiencia en gestión de servidores, optimización de sistemas,
-            contenedores y despliegue de aplicaciones
+            {t.infra.subtitle}
           </p>
         </div>
 
         <div className="mb-16">
           <h3 className="text-xl font-semibold text-foreground mb-6">
-            Backend and DevOps — Experience and knowledge in:
+            {t.infra.checklistTitle}
           </h3>
           <div className="grid md:grid-cols-2 gap-6">
-            {[
-              "RESTful API development",
-              "JWT authentication and authorization",
-              "Backend architecture",
-              "Database design and management",
-              "Docker and Docker Compose",
-              "Containerized development environments",
-              "Git and GitHub workflows",
-              "Linux server environments",
-              "API integration",
-              "Application deployment",
-              "Environment configuration",
-            ].map((skill, index) => (
+            {t.infra.checklist.map((skill, index) => (
               <div
                 key={skill}
                 className={`flex items-center gap-3 p-3 rounded-xl bg-card/50 border border-border/30 hover:border-teal-500/30 hover:bg-card/80 transition-all ${
@@ -153,7 +129,7 @@ export function InfrastructureSection() {
         <div className="grid md:grid-cols-2 gap-6 mb-20">
           {infraSkills.map((skill, index) => (
             <div
-              key={skill.title}
+              key={skill.id}
               className={`group relative p-8 rounded-2xl ${
                 isVisible ? "animate-fade-in" : "opacity-0"
               }`}
@@ -167,10 +143,10 @@ export function InfrastructureSection() {
                   <skill.icon className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-semibold text-foreground mb-3">
-                  {skill.title}
+                  {t.infra.skills[skill.id].title}
                 </h3>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {skill.description}
+                  {t.infra.skills[skill.id].description}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {skill.tags.map((tag) => (
@@ -190,7 +166,7 @@ export function InfrastructureSection() {
         <div className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-8">
           {stats.map((stat, index) => (
             <div
-              key={stat.label}
+              key={stat.key}
               className={`text-center ${
                 isVisible ? "animate-fade-in" : "opacity-0"
               }`}
@@ -199,7 +175,7 @@ export function InfrastructureSection() {
               <div className="text-3xl sm:text-4xl font-bold text-teal-500 mb-2">
                 {stat.value}
               </div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="text-sm text-muted-foreground">{t.infra.stats[stat.key]}</div>
             </div>
           ))}
         </div>

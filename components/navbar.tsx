@@ -4,16 +4,19 @@ import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { LanguageToggle } from "@/components/language-toggle"
+import { useLanguage } from "@/components/language-provider"
 
 const navLinks = [
-  { href: "#inicio", label: "Inicio" },
-  { href: "#stack", label: "Tecnologías" },
-  { href: "#infraestructura", label: "DevOps & Infraestructura" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#contacto", label: "Contacto" },
-]
+  { href: "#inicio", key: "inicio" },
+  { href: "#stack", key: "stack" },
+  { href: "#infraestructura", key: "infra" },
+  { href: "#proyectos", key: "projects" },
+  { href: "#contacto", key: "contact" },
+] as const
 
 export function Navbar() {
+  const { t } = useLanguage()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("inicio")
@@ -72,7 +75,7 @@ export function Navbar() {
             {"<Alejandro />"}
           </Link>
 
-          <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-2">
+          <nav aria-label={t.a11y.mainNav} className="hidden md:flex items-center gap-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1)
               return (
@@ -84,14 +87,15 @@ export function Navbar() {
                     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {link.label}
+                  {t.nav[link.key]}
                   {isActive && (
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 bg-primary rounded-full" />
                   )}
                 </Link>
               )
             })}
-            <div className="ml-2 pl-2 border-l border-border">
+            <div className="ml-2 pl-2 border-l border-border flex items-center gap-2">
+              <LanguageToggle />
               <ThemeToggle />
             </div>
           </nav>
@@ -101,7 +105,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={openMenu}
-              aria-label="Abrir menú"
+              aria-label={t.a11y.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               className="min-h-11 min-w-11 flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
@@ -115,21 +119,21 @@ export function Navbar() {
       <dialog
         ref={dialogRef}
         id="mobile-menu"
-        aria-label="Menú de navegación"
+        aria-label={t.a11y.menu}
         onClose={handleClose}
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu()
         }}
         className="mobile-drawer"
       >
-        <nav aria-label="Navegación móvil" className="mobile-drawer-sheet">
+        <nav aria-label={t.a11y.mobileNav} className="mobile-drawer-sheet">
           <div className="flex items-center justify-between gap-4 mb-8">
             <span className="text-lg font-bold text-primary">{"<Alejandro />"}</span>
             <button
               type="button"
               autoFocus
               onClick={closeMenu}
-              aria-label="Cerrar menú"
+              aria-label={t.a11y.closeMenu}
               className="min-h-11 min-w-11 flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
             >
               <X size={24} aria-hidden="true" />
@@ -150,12 +154,16 @@ export function Navbar() {
                         : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
                     }`}
                   >
-                    {link.label}
+                    {t.nav[link.key]}
                   </Link>
                 </li>
               )
             })}
           </ul>
+          <div className="mt-6 pt-6 border-t border-border/60 flex items-center justify-between gap-4">
+            <span className="text-sm font-medium text-muted-foreground">{t.a11y.language}</span>
+            <LanguageToggle />
+          </div>
         </nav>
       </dialog>
     </header>

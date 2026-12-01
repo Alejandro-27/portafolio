@@ -4,8 +4,10 @@ import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useLanguage } from "@/components/language-provider"
 
 export function ThemeToggle({ className }: { className?: string }) {
+  const { t } = useLanguage()
   const { theme, setTheme, systemTheme, resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
@@ -23,8 +25,8 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Cambiar tema"
-      title={mounted ? (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro") : "Cambiar tema"}
+      aria-label={t.a11y.switchTheme}
+      title={mounted ? (isDark ? t.a11y.themeToLight : t.a11y.themeToDark) : t.a11y.switchTheme}
       onClick={toggleTheme}
       className={cn(
         "relative isolate flex h-11 w-11 items-center justify-center rounded-xl",

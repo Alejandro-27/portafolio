@@ -4,20 +4,31 @@ import { useEffect, useRef, useState } from "react"
 import { Github, GitlabIcon, Mail, ArrowRight, MapPin } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/components/language-provider"
+import type { Dictionary } from "@/lib/i18n"
 
-const socialLinks = [
+type SocialLink = {
+  name: string
+  href: string
+  icon: typeof Github
+  color: string
+  descKey?: keyof Dictionary["cta"]["social"]
+  description?: string
+}
+
+const socialLinks: SocialLink[] = [
   {
     name: "GitHub",
     href: "https://github.com/Alejandro-27",
     icon: Github,
-    description: "Código abierto y proyectos personales",
+    descKey: "github",
     color: "hover:border-white/50 hover:bg-white/5",
   },
   {
     name: "GitLab",
     href: "https://gitlab.com/Alejandro_g27",
     icon: GitlabIcon,
-    description: "Proyectos y pipelines CI/CD",
+    descKey: "gitlab",
     color: "hover:border-cyan-500/50 hover:bg-cyan-500/5",
   },
   {
@@ -30,6 +41,7 @@ const socialLinks = [
 ]
 
 export function CTASection() {
+  const { t } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -61,7 +73,7 @@ export function CTASection() {
           style={{ animationDelay: "0.1s" }}
         >
           <span className="inline-block px-4 py-1 rounded-full bg-teal-500/10 text-teal-500 text-sm font-medium border border-teal-500/20">
-            Conectemos
+            {t.cta.badge}
           </span>
         </div>
 
@@ -71,9 +83,9 @@ export function CTASection() {
           }`}
           style={{ animationDelay: "0.2s" }}
         >
-          {"¿Listo para llevar tu proyecto"}
+          {t.cta.titleLine1}
           <br />
-          <span className="text-teal-500">al siguiente nivel?</span>
+          <span className="text-teal-500">{t.cta.titleLine2}</span>
         </h2>
 
         <p
@@ -82,9 +94,7 @@ export function CTASection() {
           }`}
           style={{ animationDelay: "0.3s" }}
         >
-          Estoy disponible para colaborar en proyectos desafiantes que requieran
-          soluciones backend robustas, APIs escalables, arquitecturas de
-          microservicios y despliegue eficiente en la nube.
+          {t.cta.subtitle}
         </p>
 
         <div
@@ -108,7 +118,7 @@ export function CTASection() {
                 {link.name}
               </h3>
               <p className="text-sm text-muted-foreground">
-                {link.description}
+                {link.descKey ? t.cta.social[link.descKey] : link.description}
               </p>
             </a>
           ))}
@@ -125,7 +135,7 @@ export function CTASection() {
           >
             <Link href="mailto:cesaralejandrog67@gmail.com">
               <Mail className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              Contáctame
+              {t.cta.contact}
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
@@ -140,13 +150,12 @@ export function CTASection() {
       >
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-muted-foreground">
           <span>
-            © {new Date().getFullYear()} Alejandro Gómez. Construido con Next.js,
-            TypeScript y Tailwind CSS.
+            © {new Date().getFullYear()} Alejandro Gómez. {t.cta.footer}
           </span>
           <span className="hidden sm:inline">•</span>
           <span className="flex items-center gap-1">
             <MapPin className="w-4 h-4" />
-            Desplegado en Vercel
+            {t.cta.deployed}
           </span>
         </div>
       </div>

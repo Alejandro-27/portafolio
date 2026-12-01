@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ArrowUpRight, ExternalLink, Github, Star } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
 
 // shortcut: star counts are a snapshot of the GitHub API on 2026-11-30, refresh manually when needed.
 // Only non-fork, non-profile repos are listed; descriptions are GitHub's own text, never invented.
@@ -106,6 +107,7 @@ const projects: {
 ]
 
 export function ProjectsSection() {
+  const { t } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -131,10 +133,10 @@ export function ProjectsSection() {
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Proyectos Destacados
+            {t.projects.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Repositorios públicos recientes, tomados directamente de mi perfil de GitHub
+            {t.projects.subtitle}
           </p>
         </div>
 
@@ -166,14 +168,14 @@ export function ProjectsSection() {
                 </span>
                 <span className="flex items-center gap-1">
                   <Star className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span aria-label={`${project.stars} estrellas`}>{project.stars}</span>
+                  <span aria-label={t.a11y.stars(project.stars)}>{project.stars}</span>
                 </span>
                 <span className="flex items-center gap-2 ml-auto">
                   <a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Ver ${project.name} en GitHub`}
+                    aria-label={t.a11y.viewRepo(project.name)}
                     className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -183,7 +185,7 @@ export function ProjectsSection() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Abrir demo de ${project.name}`}
+                      aria-label={t.a11y.openDemo(project.name)}
                       className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -203,7 +205,7 @@ export function ProjectsSection() {
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-6 text-sm font-medium text-foreground hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Github className="w-4 h-4" aria-hidden="true" />
-            Ver todos los repositorios
+            {t.projects.viewAll}
           </a>
         </div>
       </div>

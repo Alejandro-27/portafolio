@@ -19,7 +19,9 @@ v0-generated personal portfolio. Next.js 16 App Router + React 19, TypeScript, T
 
 ## Where to edit
 
-- `app/page.tsx` composes the page from six sections in `components/` (navbar, hero, tech-stack, infrastructure, projects, cta). All content is hardcoded in those files — rotating roles in `components/hero-section.tsx`. There is no CMS or API at runtime.
+- `app/page.tsx` composes the page from six sections in `components/` (navbar, hero, tech-stack, infrastructure, projects, cta). All copy lives in `lib/i18n.ts` (ES/EN dictionaries); components read it through `useLanguage()` from `components/language-provider.tsx`. There is no CMS or API at runtime.
+- The language provider defaults to Spanish, persists the choice in `localStorage` under `lang`, and syncs `<html lang>`. It does not change `<title>` (Next re-applies the static metadata), so the tab title stays Spanish.
+- Project descriptions in `components/projects-section.tsx` are GitHub's own text and are not translated.
 - Project cards in `components/projects-section.tsx` are a 2026-11-30 snapshot of `https://api.github.com/users/Alejandro-27/repos`: real names, languages, descriptions, stars and demo URLs. Refresh from that endpoint; do not invent features or entries. Forks, the profile repo and this portfolio repo are intentionally excluded.
 - Nav links are hash anchors; keep section `id`s in sync: `#inicio`, `#stack`, `#infraestructura`, `#proyectos`, `#contacto`.
 - `components/ui/*` are shadcn-generated primitives; edit top-level `components/*` for site content. Root layout wraps the app in `components/theme-provider.tsx`; `cn()` is in `lib/utils.ts`.
@@ -30,4 +32,4 @@ v0-generated personal portfolio. Next.js 16 App Router + React 19, TypeScript, T
 
 ## Style
 
-- Metadata and UI copy are mostly Spanish while the hero bio is English; `lang="es"`. Match nearby text when editing.
+- Default UI copy is Spanish and English is a full translation; both live in `lib/i18n.ts`. When adding text, add it to both dictionaries (`en` is typed against `es`, so a missing key fails `tsc`).

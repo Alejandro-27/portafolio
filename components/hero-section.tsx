@@ -4,13 +4,21 @@ import { useEffect, useRef, useState } from "react"
 import { ArrowDown, Github, GitlabIcon } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/components/language-provider"
 
 type TypedTextProps = {
   texts: string[]
   className?: string
 }
 
+const bioKindClass: Record<string, string> = {
+  role: "text-foreground font-medium",
+  teal: "text-teal-500 font-medium",
+  cyan: "text-cyan-500 font-medium",
+}
+
 export function HeroSection() {
+  const { t } = useLanguage()
   const containerRef = useRef<HTMLDivElement>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
 
@@ -30,12 +38,7 @@ export function HeroSection() {
     return () => container.removeEventListener("mousemove", handleMouseMove)
   }, [])
 
-  const roles = [
-    "Backend Specialist",
-    "Full-Stack Developer",
-    "Systems Optimizer",
-    "DevOps Enthusiast",
-  ]
+  const roles = t.hero.roles
 
   return (
     <section
@@ -70,7 +73,7 @@ export function HeroSection() {
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-500/10 border border-teal-500/20 mb-8 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
           <span className="text-sm font-medium text-teal-600 dark:text-teal-400">
-            Disponible para nuevos proyectos
+            {t.hero.available}
           </span>
         </div>
 
@@ -93,7 +96,7 @@ export function HeroSection() {
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 animate-fade-in"
           style={{ animationDelay: "0.2s" }}
         >
-          <span className="text-foreground">Hi, I&apos;m</span>
+          <span className="text-foreground">{t.hero.greeting}</span>
           <br />
           <span className="relative inline-block">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-500">
@@ -113,21 +116,30 @@ export function HeroSection() {
 
         {/* Bio */}
         <p
-          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in"
+          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed animate-fade-in"
           style={{ animationDelay: "0.5s" }}
         >
-          I&apos;m a{" "}
-          <span className="text-foreground font-medium">Full-Stack Developer</span>{" "}
-          focused on building <span className="text-teal-500 font-medium">scalable</span>,{" "}
-          <span className="text-teal-500 font-medium">maintainable</span> and{" "}
-          <span className="text-teal-500 font-medium">efficient applications</span>.
-          <br className="hidden sm:block" />
-          My main interests are <span className="text-cyan-500 font-medium">Backend Development</span>,{" "}
-          <span className="text-cyan-500 font-medium">APIs</span>,{" "}
-          <span className="text-cyan-500 font-medium">databases</span>,{" "}
-          <span className="text-cyan-500 font-medium">software architecture</span> and{" "}
-          <span className="text-cyan-500 font-medium">DevOps</span>.
+          {t.hero.bio.map((segment, index) =>
+            segment.br ? (
+              <br key={index} className="hidden sm:block" />
+            ) : (
+              <span key={index} className={segment.kind ? bioKindClass[segment.kind] : undefined}>
+                {segment.text}
+              </span>
+            ),
+          )}
         </p>
+
+        {/* Scroll indicator */}
+        <div className="mb-8 flex justify-center animate-bounce">
+          <Link
+            href="#stack"
+            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+          >
+            <span className="text-xs uppercase tracking-wider">{t.hero.explore}</span>
+            <ArrowDown className="h-5 w-5" />
+          </Link>
+        </div>
 
         {/* CTA Buttons */}
         <div
@@ -154,17 +166,6 @@ export function HeroSection() {
               GitLab
             </Link>
           </Button>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="mt-12 flex justify-center animate-bounce">
-          <Link
-            href="#stack"
-            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
-          >
-            <span className="text-xs uppercase tracking-wider">Explorar</span>
-            <ArrowDown className="h-5 w-5" />
-          </Link>
         </div>
       </div>
     </section>
