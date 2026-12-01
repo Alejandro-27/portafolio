@@ -1,10 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowDown, Github, GitlabIcon, Download } from "lucide-react"
+import { ArrowDown, Github, GitlabIcon } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/theme-toggle"
 
 type TypedTextProps = {
   texts: string[]
@@ -132,55 +131,33 @@ export function HeroSection() {
 
         {/* CTA Buttons */}
         <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto animate-fade-in"
           style={{ animationDelay: "0.6s" }}
         >
           <Button
-            size="lg"
-            className="group bg-teal-600 hover:bg-teal-700 text-primary-foreground px-8 py-6 text-base rounded-xl shadow-lg shadow-teal-500/20"
+            className="group h-12 px-8 text-base rounded-xl w-full sm:w-auto sm:min-w-[11rem] bg-teal-600 hover:bg-teal-700 text-white shadow-lg shadow-teal-500/20"
             asChild
           >
             <Link href="https://github.com/Alejandro-27" target="_blank" rel="noopener noreferrer">
-              <Github className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+              <Github className="h-5 w-5 group-hover:scale-110 transition-transform" />
               GitHub
             </Link>
           </Button>
 
           <Button
-            size="lg"
             variant="outline"
-            className="group border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-foreground px-8 py-6 text-base rounded-xl"
+            className="group h-12 px-8 text-base rounded-xl w-full sm:w-auto sm:min-w-[11rem] border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-foreground"
             asChild
           >
             <Link href="https://gitlab.com/Alejandro_g27" target="_blank" rel="noopener noreferrer">
-              <GitlabIcon className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+              <GitlabIcon className="h-5 w-5 group-hover:scale-110 transition-transform" />
               GitLab
             </Link>
           </Button>
-
-          <Button
-            size="lg"
-            variant="outline"
-            className="group border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-foreground px-8 py-6 text-base rounded-xl"
-            asChild
-          >
-            <a
-              href="/Alejandro_Gomez_CV.pdf"
-              download
-            >
-              <Download className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              CV
-            </a>
-          </Button>
-        </div>
-
-        {/* Theme toggle (desktop hidden, mobile visible) */}
-        <div className="mt-8 md:hidden flex justify-center">
-          <ThemeToggle />
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <div className="mt-12 flex justify-center animate-bounce">
           <Link
             href="#stack"
             className="flex flex-col items-center gap-2 text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
