@@ -1,0 +1,342 @@
+- generic [active] [ref=f31e1]:
+  - main [ref=f31e2]:
+    - generic [ref=f31e5]:
+      - link "<Alejandro />" [ref=f31e6] [cursor=pointer]:
+        - /url: "#inicio"
+      - generic [ref=f31e7]:
+        - button "Cambiar tema" [ref=f31e8]
+        - button "Abrir menú" [ref=f31e17]
+    - generic [ref=f31e20]:
+      - generic [ref=f31e21]: Disponible para nuevos proyectos
+      - img "Alejandro Gómez" [ref=f31e26]
+      - heading "Hola, soy Alejandro Gómez" [level=1] [ref=f31e31]:
+        - text: Hola, soy
+        - generic [ref=f31e32]: Alejandro Gómez
+      - generic [ref=f31e33]: "|"
+      - paragraph [ref=f31e35]: Soy un Desarrollador Full-Stack enfocado en construir aplicaciones escalables, mantenibles y eficientes. Mis principales intereses son Desarrollo Backend, APIs, bases de datos, arquitectura de software y DevOps.
+      - link "Explorar" [ref=f31e37] [cursor=pointer]:
+        - /url: "#stack"
+      - generic [ref=f31e41]:
+        - link "GitHub" [ref=f31e42] [cursor=pointer]:
+          - /url: https://github.com/Alejandro-27
+        - link "GitLab" [ref=f31e43] [cursor=pointer]:
+          - /url: https://gitlab.com/Alejandro_g27
+    - generic [ref=f31e48]:
+      - generic [ref=f31e49]:
+        - generic [ref=f31e50]: Tecnologías
+        - heading "Stack Tecnológico" [level=2] [ref=f31e51]
+        - paragraph [ref=f31e52]: Tecnologías y herramientas que utilizo para construir soluciones robustas y escalables
+      - generic [ref=f31e53]:
+        - generic [ref=f31e54]:
+          - generic [ref=f31e55]:
+            - heading "Lenguajes" [level=3] [ref=f31e56]
+            - paragraph [ref=f31e57]: Lenguajes de programación que uso a diario
+          - generic [ref=f31e58]:
+            - generic "JavaScript" [ref=f31e59]:
+              - img "JavaScript" [ref=f31e61]
+            - generic "TypeScript" [ref=f31e62]:
+              - img "TypeScript" [ref=f31e64]
+            - generic "Python" [ref=f31e65]:
+              - img "Python" [ref=f31e67]
+            - generic "PHP" [ref=f31e68]:
+              - img "PHP" [ref=f31e70]
+            - generic "Java" [ref=f31e71]:
+              - img "Java" [ref=f31e73]
+        - generic [ref=f31e74]:
+          - generic [ref=f31e75]:
+            - heading "Backend" [level=3] [ref=f31e76]
+            - paragraph [ref=f31e77]: Frameworks y runtimes del lado del servidor
+          - generic [ref=f31e78]:
+            - generic "Node.js" [ref=f31e79]:
+              - img "Node.js" [ref=f31e81]
+            - generic "Express.js" [ref=f31e82]:
+              - img "Express.js" [ref=f31e84]
+            - generic "Fastify" [ref=f31e85]:
+              - img "Fastify" [ref=f31e87]
+            - generic "Django" [ref=f31e88]:
+              - img "Django" [ref=f31e90]
+        - generic [ref=f31e91]:
+          - generic [ref=f31e92]:
+            - heading "Frontend" [level=3] [ref=f31e93]
+            - paragraph [ref=f31e94]: Tecnologías y frameworks del lado del cliente
+          - generic [ref=f31e95]:
+            - generic "React" [ref=f31e96]:
+              - img "React" [ref=f31e98]
+            - generic "Tailwind CSS" [ref=f31e99]:
+              - img "Tailwind CSS" [ref=f31e101]
+            - generic "Vite" [ref=f31e102]:
+              - img "Vite" [ref=f31e104]
+            - generic "HTML5" [ref=f31e105]:
+              - img "HTML5" [ref=f31e107]
+            - generic "CSS3" [ref=f31e108]:
+              - img "CSS3" [ref=f31e110]
+        - generic [ref=f31e111]:
+          - generic [ref=f31e112]:
+            - heading "Bases de Datos" [level=3] [ref=f31e113]
+            - paragraph [ref=f31e114]: Bases de datos con las que trabajo
+          - generic [ref=f31e115]:
+            - generic "MongoDB" [ref=f31e116]:
+              - img "MongoDB" [ref=f31e118]
+            - generic "PostgreSQL" [ref=f31e119]:
+              - img "PostgreSQL" [ref=f31e121]
+            - generic "MySQL" [ref=f31e122]:
+              - img "MySQL" [ref=f31e124]
+            - generic "SQL Server" [ref=f31e125]:
+              - img "SQL Server" [ref=f31e127]
+        - generic [ref=f31e128]:
+          - generic [ref=f31e129]:
+            - heading "DevOps e Infraestructura" [level=3] [ref=f31e130]
+            - paragraph [ref=f31e131]: Herramientas para despliegue y operación
+          - generic [ref=f31e132]:
+            - generic "Docker" [ref=f31e133]:
+              - img "Docker" [ref=f31e135]
+            - generic "Docker Compose" [ref=f31e136]:
+              - img "Docker Compose" [ref=f31e138]
+            - generic "Git" [ref=f31e139]:
+              - img "Git" [ref=f31e141]
+            - generic "Linux" [ref=f31e142]:
+              - img "Linux" [ref=f31e144]
+        - generic [ref=f31e145]:
+          - generic [ref=f31e146]:
+            - heading "Herramientas de Desarrollo" [level=3] [ref=f31e147]
+            - paragraph [ref=f31e148]: Herramientas que impulsan mi productividad
+          - generic [ref=f31e149]:
+            - generic "VS Code" [ref=f31e150]:
+              - img "VS Code" [ref=f31e152]
+            - generic "GitHub" [ref=f31e153]:
+              - img "GitHub" [ref=f31e155]
+            - generic "Postman" [ref=f31e156]:
+              - img "Postman" [ref=f31e158]
+    - generic [ref=f31e163]:
+      - generic [ref=f31e164]:
+        - generic [ref=f31e165]: DevOps & Infraestructura
+        - heading "Habilidades de Infraestructura" [level=2] [ref=f31e166]
+        - paragraph [ref=f31e167]: Experiencia en gestión de servidores, optimización de sistemas, contenedores y despliegue de aplicaciones
+      - generic [ref=f31e168]:
+        - heading "Backend y DevOps — Experiencia y conocimientos en:" [level=3] [ref=f31e169]
+        - generic [ref=f31e170]:
+          - generic [ref=f31e171]: Desarrollo de APIs RESTful
+          - generic [ref=f31e174]: Autenticación y autorización con JWT
+          - generic [ref=f31e177]: Arquitectura backend
+          - generic [ref=f31e180]: Diseño y gestión de bases de datos
+          - generic [ref=f31e183]: Docker y Docker Compose
+          - generic [ref=f31e186]: Entornos de desarrollo containerizados
+          - generic [ref=f31e189]: Flujos de trabajo con Git y GitHub
+          - generic [ref=f31e192]: Entornos de servidor Linux
+          - generic [ref=f31e195]: Integración de APIs
+          - generic [ref=f31e198]: Despliegue de aplicaciones
+          - generic [ref=f31e201]: Configuración de entornos
+      - generic [ref=f31e204]:
+        - generic [ref=f31e208]:
+          - heading "Administración Linux" [level=3] [ref=f31e213]
+          - paragraph [ref=f31e214]: Gestión avanzada de servidores Debian/Ubuntu con configuración de servicios, seguridad y monitoreo.
+          - generic [ref=f31e215]:
+            - generic [ref=f31e216]: Debian
+            - generic [ref=f31e217]: Ubuntu
+            - generic [ref=f31e218]: SSH
+            - generic [ref=f31e219]: systemd
+        - generic [ref=f31e223]:
+          - heading "Optimización de Kernel" [level=3] [ref=f31e228]
+          - paragraph [ref=f31e229]: Ajuste de parámetros del kernel para máximo rendimiento en cargas de trabajo específicas.
+          - generic [ref=f31e230]:
+            - generic [ref=f31e231]: sysctl
+            - generic [ref=f31e232]: Performance
+            - generic [ref=f31e233]: Tuning
+        - generic [ref=f31e237]:
+          - heading "Despliegue en Vercel" [level=3] [ref=f31e241]
+          - paragraph [ref=f31e242]: CI/CD automatizado, preview deployments y optimización de Edge Functions para aplicaciones globales.
+          - generic [ref=f31e243]:
+            - generic [ref=f31e244]: Vercel
+            - generic [ref=f31e245]: CI/CD
+            - generic [ref=f31e246]: Edge
+            - generic [ref=f31e247]: Serverless
+        - generic [ref=f31e251]:
+          - heading "Gestión de Contenedores" [level=3] [ref=f31e257]
+          - paragraph [ref=f31e258]: Orquestación y administración de aplicaciones containerizadas con Docker y Docker Compose para entornos de desarrollo y producción.
+          - generic [ref=f31e259]:
+            - generic [ref=f31e260]: Docker
+            - generic [ref=f31e261]: Compose
+            - generic [ref=f31e262]: Registry
+        - generic [ref=f31e266]:
+          - heading "Git & GitHub Workflows" [level=3] [ref=f31e272]
+          - paragraph [ref=f31e273]: Trabajo con ramas, pull requests y pipelines de CI/CD para mantener flujos de trabajo colaborativos y automatizados.
+          - generic [ref=f31e274]:
+            - generic [ref=f31e275]: Git
+            - generic [ref=f31e276]: GitHub Actions
+            - generic [ref=f31e277]: Branches
+        - generic [ref=f31e281]:
+          - heading "Diseño de Bases de Datos" [level=3] [ref=f31e287]
+          - paragraph [ref=f31e288]: Diseño e implementación de esquemas de bases de datos relacionales y no relacionales, optimización de consultas.
+          - generic [ref=f31e289]:
+            - generic [ref=f31e290]: MongoDB
+            - generic [ref=f31e291]: PostgreSQL
+            - generic [ref=f31e292]: MySQL
+            - generic [ref=f31e293]: SQL Server
+        - generic [ref=f31e297]:
+          - heading "Autenticación y Autorización" [level=3] [ref=f31e301]
+          - paragraph [ref=f31e302]: Implementación de sistemas seguros de autenticación JWT y control de acceso basado en roles.
+          - generic [ref=f31e303]:
+            - generic [ref=f31e304]: JWT
+            - generic [ref=f31e305]: OAuth
+            - generic [ref=f31e306]: Security
+        - generic [ref=f31e310]:
+          - heading "Ambientes Linux" [level=3] [ref=f31e314]
+          - paragraph [ref=f31e315]: Administración de entornos de servidor Linux, configuración de servicios, monitoreo y gestión de usuarios.
+          - generic [ref=f31e316]:
+            - generic [ref=f31e317]: Linux
+            - generic [ref=f31e318]: Bash
+            - generic [ref=f31e319]: systemd
+            - generic [ref=f31e320]: Firewall
+      - generic [ref=f31e321]:
+        - generic [ref=f31e322]:
+          - generic [ref=f31e323]: "2022"
+          - generic [ref=f31e324]: En GitHub desde
+        - generic [ref=f31e325]:
+          - generic [ref=f31e326]: "28"
+          - generic [ref=f31e327]: Repositorios públicos
+        - generic [ref=f31e328]:
+          - generic [ref=f31e329]: "42"
+          - generic [ref=f31e330]: Estrellas acumuladas
+    - generic [ref=f31e333]:
+      - generic [ref=f31e334]:
+        - heading "Proyectos Destacados" [level=2] [ref=f31e335]
+        - paragraph [ref=f31e336]: Repositorios públicos recientes, tomados directamente de mi perfil de GitHub
+      - list [ref=f31e337]:
+        - listitem [ref=f31e338]:
+          - heading "BOOZ" [level=3] [ref=f31e340]
+          - generic [ref=f31e344]:
+            - generic [ref=f31e345]: JavaScript
+            - generic "0 estrellas" [ref=f31e349]: "0"
+            - generic [ref=f31e350]:
+              - link "Ver BOOZ en GitHub" [ref=f31e351] [cursor=pointer]:
+                - /url: https://github.com/Alejandro-27/BOOZ
+              - link "Abrir demo de BOOZ" [ref=f31e356] [cursor=pointer]:
+                - /url: https://booz-shoes.vercel.app
+        - listitem [ref=f31e360]:
+          - heading "Platea" [level=3] [ref=f31e362]
+          - generic [ref=f31e366]:
+            - generic [ref=f31e367]: JavaScript
+            - generic "0 estrellas" [ref=f31e371]: "0"
+            - link "Ver Platea en GitHub" [ref=f31e373] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/Platea
+        - listitem [ref=f31e378]:
+          - heading "olimphestia" [level=3] [ref=f31e380]
+          - generic [ref=f31e384]:
+            - generic [ref=f31e385]: TypeScript
+            - generic "2 estrellas" [ref=f31e389]: "2"
+            - generic [ref=f31e390]:
+              - link "Ver olimphestia en GitHub" [ref=f31e391] [cursor=pointer]:
+                - /url: https://github.com/Alejandro-27/olimphestia
+              - link "Abrir demo de olimphestia" [ref=f31e396] [cursor=pointer]:
+                - /url: https://olimphestia.pages.dev
+        - listitem [ref=f31e400]:
+          - heading "OptiTurno" [level=3] [ref=f31e402]
+          - generic [ref=f31e406]:
+            - generic [ref=f31e407]: TypeScript
+            - generic "2 estrellas" [ref=f31e411]: "2"
+            - generic [ref=f31e412]:
+              - link "Ver OptiTurno en GitHub" [ref=f31e413] [cursor=pointer]:
+                - /url: https://github.com/Alejandro-27/OptiTurno
+              - link "Abrir demo de OptiTurno" [ref=f31e418] [cursor=pointer]:
+                - /url: https://opti-turno.vercel.app
+        - listitem [ref=f31e422]:
+          - heading "alerta-simica" [level=3] [ref=f31e424]
+          - generic [ref=f31e428]:
+            - generic [ref=f31e429]: TypeScript
+            - generic "3 estrellas" [ref=f31e433]: "3"
+            - generic [ref=f31e434]:
+              - link "Ver alerta-simica en GitHub" [ref=f31e435] [cursor=pointer]:
+                - /url: https://github.com/Alejandro-27/alerta-simica
+              - link "Abrir demo de alerta-simica" [ref=f31e440] [cursor=pointer]:
+                - /url: https://alerta-simica.vercel.app
+        - listitem [ref=f31e444]:
+          - heading "Notevo" [level=3] [ref=f31e446]
+          - generic [ref=f31e450]:
+            - generic [ref=f31e451]: TypeScript
+            - generic "2 estrellas" [ref=f31e455]: "2"
+            - link "Ver Notevo en GitHub" [ref=f31e457] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/Notevo
+        - listitem [ref=f31e462]:
+          - heading "Nexura" [level=3] [ref=f31e464]
+          - generic [ref=f31e468]:
+            - generic [ref=f31e469]: TypeScript
+            - generic "2 estrellas" [ref=f31e473]: "2"
+            - link "Ver Nexura en GitHub" [ref=f31e475] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/Nexura
+        - listitem [ref=f31e480]:
+          - heading "element-commerce" [level=3] [ref=f31e482]
+          - paragraph [ref=f31e486]: Tienda virtual desarrollada con bun.js
+          - generic [ref=f31e487]:
+            - generic [ref=f31e488]: JavaScript
+            - generic "2 estrellas" [ref=f31e492]: "2"
+            - link "Ver element-commerce en GitHub" [ref=f31e494] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/element-commerce
+        - listitem [ref=f31e499]:
+          - heading "factory_code_errors" [level=3] [ref=f31e501]
+          - generic [ref=f31e505]:
+            - generic [ref=f31e506]: Python
+            - generic "2 estrellas" [ref=f31e510]: "2"
+            - link "Ver factory_code_errors en GitHub" [ref=f31e512] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/factory_code_errors
+        - listitem [ref=f31e517]:
+          - heading "CryptoPulse" [level=3] [ref=f31e519]
+          - generic [ref=f31e523]:
+            - generic [ref=f31e524]: TypeScript
+            - generic "2 estrellas" [ref=f31e528]: "2"
+            - link "Ver CryptoPulse en GitHub" [ref=f31e530] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/CryptoPulse
+        - listitem [ref=f31e535]:
+          - heading "WhatsApp_Sender" [level=3] [ref=f31e537]
+          - generic [ref=f31e541]:
+            - generic [ref=f31e542]: Python
+            - generic "3 estrellas" [ref=f31e546]: "3"
+            - link "Ver WhatsApp_Sender en GitHub" [ref=f31e548] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/WhatsApp_Sender
+        - listitem [ref=f31e553]:
+          - heading "gestion_gastos" [level=3] [ref=f31e555]
+          - paragraph [ref=f31e559]: Sistema de gestión de gastos
+          - generic [ref=f31e560]:
+            - generic [ref=f31e561]: HTML
+            - generic "2 estrellas" [ref=f31e565]: "2"
+            - link "Ver gestion_gastos en GitHub" [ref=f31e567] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/gestion_gastos
+        - listitem [ref=f31e572]:
+          - heading "multiple-request" [level=3] [ref=f31e574]
+          - generic [ref=f31e578]:
+            - generic [ref=f31e579]: JavaScript
+            - generic "2 estrellas" [ref=f31e583]: "2"
+            - link "Ver multiple-request en GitHub" [ref=f31e585] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/multiple-request
+        - listitem [ref=f31e590]:
+          - heading "Task-Manager-PHP" [level=3] [ref=f31e592]
+          - generic [ref=f31e596]:
+            - generic [ref=f31e597]: PHP
+            - generic "2 estrellas" [ref=f31e601]: "2"
+            - link "Ver Task-Manager-PHP en GitHub" [ref=f31e603] [cursor=pointer]:
+              - /url: https://github.com/Alejandro-27/Task-Manager-PHP
+      - link "Ver todos los repositorios" [ref=f31e609] [cursor=pointer]:
+        - /url: https://github.com/Alejandro-27?tab=repositories
+    - generic [ref=f31e613]:
+      - generic [ref=f31e617]:
+        - generic [ref=f31e618]: Conectemos
+        - heading "¿Listo para llevar tu proyecto al siguiente nivel?" [level=2] [ref=f31e620]: ¿Listo para llevar tu proyectoal siguiente nivel?
+        - paragraph [ref=f31e621]: Estoy disponible para colaborar en proyectos desafiantes que requieran soluciones backend robustas, APIs escalables, arquitecturas de microservicios y despliegue eficiente en la nube.
+        - generic [ref=f31e622]:
+          - link [ref=f31e623] [cursor=pointer]:
+            - /url: https://github.com/Alejandro-27
+            - heading "GitHub" [level=3] [ref=f31e628]
+            - paragraph [ref=f31e629]: Código abierto y proyectos personales
+          - link [ref=f31e630] [cursor=pointer]:
+            - /url: https://gitlab.com/Alejandro_g27
+            - heading "GitLab" [level=3] [ref=f31e634]
+            - paragraph [ref=f31e635]: Proyectos y pipelines CI/CD
+          - link [ref=f31e636] [cursor=pointer]:
+            - /url: mailto:cesaralejandrog67@gmail.com
+            - heading "Email" [level=3] [ref=f31e641]
+            - paragraph [ref=f31e642]: cesaralejandrog67@gmail.com
+        - link "Contáctame" [ref=f31e644] [cursor=pointer]:
+          - /url: mailto:cesaralejandrog67@gmail.com
+      - generic [ref=f31e646]:
+        - generic [ref=f31e647]: © 2026 Alejandro Gómez. Construido con Next.js, TypeScript y Tailwind CSS.
+        - generic [ref=f31e648]: Desplegado en Vercel
+  - button "Open Next.js Dev Tools" [ref=f31e657] [cursor=pointer]
