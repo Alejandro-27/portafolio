@@ -86,7 +86,7 @@ export function TechStack() {
     <section
       id="stack"
       ref={sectionRef}
-      className="relative py-20 px-4 sm:px-6 lg:px-8"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/10 to-background" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-teal-500/3 blur-[120px] rounded-full" />

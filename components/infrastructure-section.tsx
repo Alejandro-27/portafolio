@@ -71,11 +71,11 @@ const infraSkills = [
   },
 ]
 
+// Datos del perfil de GitHub consultados el 2026-11-30.
 const stats = [
-  { value: "3+", label: "Años de experiencia" },
-  { value: "30+", label: "Proyectos completados" },
-  { value: "24+", label: "Repositorios públicos" },
-  { value: "99.9%", label: "Uptime promedio" },
+  { value: "2022", label: "En GitHub desde" },
+  { value: "28", label: "Repositorios públicos" },
+  { value: "42", label: "Estrellas acumuladas" },
 ]
 
 export function InfrastructureSection() {
@@ -187,7 +187,7 @@ export function InfrastructureSection() {
           ))}
         </div>
 
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-8">
           {stats.map((stat, index) => (
             <div
               key={stat.label}

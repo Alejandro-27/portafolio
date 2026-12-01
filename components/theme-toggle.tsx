@@ -23,11 +23,11 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
-      title={mounted ? (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro") : "Toggle theme"}
+      aria-label="Cambiar tema"
+      title={mounted ? (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro") : "Cambiar tema"}
       onClick={toggleTheme}
       className={cn(
-        "relative isolate flex h-9 w-9 items-center justify-center rounded-xl",
+        "relative isolate flex h-11 w-11 items-center justify-center rounded-xl",
         "border border-border bg-muted/50 text-foreground",
         "hover:bg-muted hover:text-primary",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

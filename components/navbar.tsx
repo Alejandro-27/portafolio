@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -15,8 +15,9 @@ const navLinks = [
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("inicio")
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,10 +43,23 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), [])
+  // El drawer se cierra con Escape y con el botón nativo del navegador;
+  // onClose mantiene el estado de React sincronizado en todos los casos.
+  const handleClose = () => {
+    setIsMenuOpen(false)
+    document.body.style.overflow = ""
+  }
+
+  const openMenu = () => {
+    dialogRef.current?.showModal()
+    document.body.style.overflow = "hidden"
+    setIsMenuOpen(true)
+  }
+
+  const closeMenu = () => dialogRef.current?.close()
 
   return (
-    <nav
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "bg-background/70 backdrop-blur-xl border-b border-border/50 shadow-sm"
@@ -53,70 +67,97 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="#inicio" className="text-xl font-bold text-primary transition-transform hover:scale-105">
+        <div className="flex items-center justify-between h-16 gap-3">
+          <Link href="#inicio" className="shrink-0 text-xl font-bold text-primary">
             {"<Alejandro />"}
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={closeMobileMenu}
-                className={`relative px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                    activeSection === link.href.slice(1)
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-              >
-                {link.label}
-                {activeSection === link.href.slice(1) && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 bg-primary rounded-full" />
-                )}
-              </Link>
-            ))}
-            <div className="ml-2 pl-2 border-l border-border">
-              <ThemeToggle />
-            </div>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border/50 bg-background/95 backdrop-blur-xl">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
+          <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-2">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1)
+              return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={closeMobileMenu}
-                  className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
-                      activeSection === link.href.slice(1)
-                        ? "text-primary bg-secondary/50"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/30"
-                    }`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                    isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                  }`}
                 >
                   {link.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 bg-primary rounded-full" />
+                  )}
                 </Link>
-              ))}
+              )
+            })}
+            <div className="ml-2 pl-2 border-l border-border">
+              <ThemeToggle />
             </div>
+          </nav>
+
+          <div className="md:hidden flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={openMenu}
+              aria-label="Abrir menú"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              className="min-h-11 min-w-11 flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+            >
+              <Menu size={24} aria-hidden="true" />
+            </button>
           </div>
-        )}
+        </div>
       </div>
-    </nav>
+
+      <dialog
+        ref={dialogRef}
+        id="mobile-menu"
+        aria-label="Menú de navegación"
+        onClose={handleClose}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu()
+        }}
+        className="mobile-drawer"
+      >
+        <nav aria-label="Navegación móvil" className="mobile-drawer-sheet">
+          <div className="flex items-center justify-between gap-4 mb-8">
+            <span className="text-lg font-bold text-primary">{"<Alejandro />"}</span>
+            <button
+              type="button"
+              autoFocus
+              onClick={closeMenu}
+              aria-label="Cerrar menú"
+              className="min-h-11 min-w-11 flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+            >
+              <X size={24} aria-hidden="true" />
+            </button>
+          </div>
+          <ul className="flex flex-col gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1)
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={closeMenu}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`flex min-h-11 items-center px-4 py-3 rounded-xl text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isActive
+                        ? "bg-secondary text-primary"
+                        : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      </dialog>
+    </header>
   )
 }

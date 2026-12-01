@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Github, GitlabIcon, Mail, ArrowRight, Send, MapPin } from "lucide-react"
+import { Github, GitlabIcon, Mail, ArrowRight, MapPin } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
@@ -10,7 +10,7 @@ const socialLinks = [
     name: "GitHub",
     href: "https://github.com/Alejandro-27",
     icon: Github,
-    description: "24 repositorios públicos, 8 estrellas",
+    description: "Código abierto y proyectos personales",
     color: "hover:border-white/50 hover:bg-white/5",
   },
   {
@@ -18,7 +18,7 @@ const socialLinks = [
     href: "https://gitlab.com/Alejandro_g27",
     icon: GitlabIcon,
     description: "Proyectos y pipelines CI/CD",
-    color: "hover:border-fuchsia-500/50 hover:bg-fuchsia-500/5",
+    color: "hover:border-cyan-500/50 hover:bg-cyan-500/5",
   },
   {
     name: "Email",

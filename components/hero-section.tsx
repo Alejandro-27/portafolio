@@ -46,9 +46,9 @@ export function HeroSection() {
       style={{
         background: `
           radial-gradient(circle at ${mousePos.x}px ${mousePos.y}px, 
-          oklcl(0.62 0.18 180 / 0.12) 0%, 
+          oklch(0.62 0.18 180 / 0.12) 0%,
           transparent 55%),
-          linear-gradient(180deg, oklch(0.09 0.01 250) 0%, oklcl(0.07 0 250) 100%)
+          linear-gradient(180deg, oklch(0.09 0.01 250) 0%, oklch(0.07 0 250) 100%)
         `,
       }}
     >
@@ -72,7 +72,7 @@ export function HeroSection() {
         {/* Availability badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-500/10 border border-teal-500/20 mb-8 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
-          <span className="text-sm font-medium text-teal-600 dark:text-teal-400">
+          <span className="text-sm font-medium text-teal-300">
             Disponible para nuevos proyectos
           </span>
         </div>
@@ -85,7 +85,7 @@ export function HeroSection() {
               alt="Alejandro Gómez"
               className="w-full h-full object-cover"
             />
-            <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-teal-400 rounded-full flex items-center justify-center border-2 border-background">
+            <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-teal-400 rounded-full flex items-center justify-center border-2 border-white">
               <Github className="w-4 h-4 text-background" />
             </div>
           </div>
@@ -96,13 +96,13 @@ export function HeroSection() {
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 animate-fade-in"
           style={{ animationDelay: "0.2s" }}
         >
-          <span className="text-foreground">Hi, I&apos;m</span>
+          <span className="text-white">Hi, I&apos;m</span>
           <br />
           <span className="relative inline-block">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-500">
               Alejandro
             </span>
-            <span className="text-foreground"> Gómez</span>
+            <span className="text-white"> Gómez</span>
           </span>
         </h1>
 
@@ -116,11 +116,11 @@ export function HeroSection() {
 
         {/* Bio */}
         <p
-          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in"
+          className="text-lg sm:text-xl text-white/75 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in"
           style={{ animationDelay: "0.5s" }}
         >
           I&apos;m a{" "}
-          <span className="text-foreground font-medium">Full-Stack Developer</span>{" "}
+          <span className="text-white font-medium">Full-Stack Developer</span>{" "}
           focused on building <span className="text-teal-500 font-medium">scalable</span>,{" "}
           <span className="text-teal-500 font-medium">maintainable</span> and{" "}
           <span className="text-teal-500 font-medium">efficient applications</span>.
@@ -151,7 +151,7 @@ export function HeroSection() {
           <Button
             size="lg"
             variant="outline"
-            className="group border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-foreground px-8 py-6 text-base rounded-xl"
+            className="group border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-white px-8 py-6 text-base rounded-xl"
             asChild
           >
             <Link href="https://gitlab.com/Alejandro_g27" target="_blank" rel="noopener noreferrer">
@@ -163,7 +163,7 @@ export function HeroSection() {
           <Button
             size="lg"
             variant="outline"
-            className="group border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-foreground px-8 py-6 text-base rounded-xl"
+            className="group border-teal-500/30 hover:border-teal-500 hover:bg-teal-500/10 text-white px-8 py-6 text-base rounded-xl"
             asChild
           >
             <a
@@ -185,7 +185,7 @@ export function HeroSection() {
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
           <Link
             href="#stack"
-            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-teal-500 transition-colors"
+            className="flex flex-col items-center gap-2 text-white/60 hover:text-teal-300 transition-colors"
           >
             <span className="text-xs uppercase tracking-wider">Explorar</span>
             <ArrowDown className="h-5 w-5" />
